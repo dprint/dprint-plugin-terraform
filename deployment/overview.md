@@ -2,7 +2,7 @@ Wrapper plugin that formats Terraform, OpenTofu, and HCL files. It runs [HCL](ht
 
 Formats .tf, .tofu, .tfvars, .tftest.hcl, and .tofutest.hcl files exactly like `tofu fmt`, and other .hcl files (ex. Packer, Nomad, and Terragrunt configuration) like `hclfmt`. To leave some .hcl files alone, add them to `excludes` in your dprint config.
 
-## Install and Setup
+## Install and setup
 
 In your project's directory with a dprint.json file, run:
 
