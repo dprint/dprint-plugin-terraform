@@ -3,6 +3,28 @@
   "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-terraform/0.0.0/schema.json",
   "description": "dprint-plugin-terraform has no configuration options, since `tofu fmt` and `terraform fmt` have none.",
   "type": "object",
+  "x-plugin": {
+    "displayName": "terraform",
+    "description": "Terraform, OpenTofu and HCL formatter (tofu fmt and hclfmt).",
+    "keywords": [
+      "terraform",
+      "opentofu",
+      "tofu",
+      "hcl",
+      "packer",
+      "terragrunt"
+    ],
+    "configKey": "terraform",
+    "fileExtensions": [
+      "tf",
+      "tofu",
+      "tfvars",
+      "hcl"
+    ],
+    "configExcludes": [
+      "**/.terraform"
+    ]
+  },
   "x-playground": {
     "input": [
       "terraform {",
