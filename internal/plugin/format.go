@@ -53,8 +53,9 @@ func IsTerraformFile(filePath string) bool {
 	return false
 }
 
-// diagnosticsError formats the error diagnostics as `file:line:col: summary;
-// detail`, one per line.
+// diagnosticsError formats the error diagnostics as `line:col: summary;
+// detail`, one per line. The file path is left out, since dprint already says
+// which file failed.
 func diagnosticsError(diags hcl.Diagnostics) error {
 	var lines []string
 	for _, diag := range diags {
@@ -63,7 +64,7 @@ func diagnosticsError(diags hcl.Diagnostics) error {
 		}
 		var line strings.Builder
 		if diag.Subject != nil {
-			fmt.Fprintf(&line, "%s:%d:%d: ", diag.Subject.Filename, diag.Subject.Start.Line, diag.Subject.Start.Column)
+			fmt.Fprintf(&line, "%d:%d: ", diag.Subject.Start.Line, diag.Subject.Start.Column)
 		}
 		line.WriteString(diag.Summary)
 		if diag.Detail != "" {

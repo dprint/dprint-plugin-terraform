@@ -119,15 +119,24 @@ func TestFormatPreservesCRLF(t *testing.T) {
 }
 
 func TestFormatErrors(t *testing.T) {
+	// the errors have no file path, since dprint already says which file failed
 	_, err := FormatText(`C:\repo\main.tf`, []byte("a = 1 2\n"))
-	expected := `C:\repo\main.tf:1:7: Missing newline after argument; An argument definition must end with a newline.`
+	expected := "1:7: Missing newline after argument; An argument definition must end with a newline."
 	if err == nil || err.Error() != expected {
 		t.Fatalf("got error:\n%v\nwant:\n%s", err, expected)
 	}
 
 	// generic HCL files have to parse too
 	_, err = FormatText("/repo/config.hcl", []byte("a = {\n"))
-	expected = "/repo/config.hcl:2:1: Missing expression; Expected the start of an expression, but found the end of the file."
+	expected = "2:1: Missing expression; Expected the start of an expression, but found the end of the file."
+	if err == nil || err.Error() != expected {
+		t.Fatalf("got error:\n%v\nwant:\n%s", err, expected)
+	}
+
+	// each error is on its own line
+	_, err = FormatText("/repo/main.tf", []byte("a = \"\\q \\w\"\n"))
+	expected = "1:6: Invalid escape sequence; The symbol \"q\" is not a valid escape sequence selector.\n" +
+		"1:9: Invalid escape sequence; The symbol \"w\" is not a valid escape sequence selector."
 	if err == nil || err.Error() != expected {
 		t.Fatalf("got error:\n%v\nwant:\n%s", err, expected)
 	}
