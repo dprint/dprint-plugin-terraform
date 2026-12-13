@@ -19,7 +19,7 @@
     "type": "git",
     "url": "git+https://github.com/dprint/dprint-plugin-terraform.git"
   },
-  "license": "MIT AND MPL-2.0",
+  "license": "MIT AND MPL-2.0 AND Apache-2.0 AND BSD-3-Clause",
   "author": "David Sherret",
   "main": "./index.js",
   "types": "./index.d.ts",
