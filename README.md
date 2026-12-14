@@ -27,7 +27,7 @@ Note: You do not need Terraform or OpenTofu installed, as dprint runs the plugin
 
 dprint matches files by their last extension, so the plugin formats `.hcl` files by default to also format `.tftest.hcl` and `.tofutest.hcl` files. To leave some `.hcl` files alone, add them to `excludes` in your dprint config, or use the plugin's [`associations`](https://dprint.dev/config/#associations).
 
-A file has to parse before it's formatted, like `tofu fmt` requires, and a file that doesn't is reported with HCL's error (ex. `main.tf:2:8: Invalid expression; Expected the start of an expression, but found an invalid expression token.`). JSON files (`.tf.json` and `.tfvars.json`) aren't formatted, the same as with `tofu fmt`.
+A file has to parse before it's formatted, like `tofu fmt` requires, and a file that doesn't is reported with HCL's error (ex. `2:8: Invalid expression; Expected the start of an expression, but found an invalid expression token.`). JSON files (`.tf.json` and `.tfvars.json`) aren't formatted, the same as with `tofu fmt`.
 
 ## Configuration
 

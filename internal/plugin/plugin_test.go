@@ -132,7 +132,7 @@ func TestFormat(t *testing.T) {
 		t.Fatalf("Format() = %d, want %d", result, formatError)
 	}
 	p.ErrorText()
-	if errorText := string(p.takeFromSharedBytes()); errorText != "/repo/main.tf:1:5: Invalid expression; Expected the start of an expression, but found an invalid expression token." {
+	if errorText := string(p.takeFromSharedBytes()); errorText != "1:5: Invalid expression; Expected the start of an expression, but found an invalid expression token." {
 		t.Fatalf("unexpected error text: %q", errorText)
 	}
 }

@@ -49,7 +49,8 @@ assert.deepStrictEqual(formatter.getConfigDiagnostics(), [{
 }]);
 formatter.setConfig({}, {});
 
+// the error has no file path, since dprint already says which file failed
 assert.throws(
   () => formatter.formatText({ filePath: "main.tf", fileText: "a = \n" }),
-  /main\.tf:1:5: Invalid expression; Expected the start of an expression/,
+  { message: /^1:5: Invalid expression; Expected the start of an expression/ },
 );
